@@ -57,6 +57,20 @@
       if (!msg.value.trim()) msg.value = 'Wir möchten die Esel für ' + chosenDays + ' ausleihen. Wunschtermin: ';
     });
   }
+  const calFrame = document.getElementById('kalender-frame');
+  const calLoad = document.getElementById('kalender-load');
+  if (calFrame && calLoad) {
+    calLoad.addEventListener('click', () => {
+      const mode = matchMedia('(max-width: 40rem)').matches ? 'AGENDA' : 'MONTH';
+      const iframe = document.createElement('iframe');
+      iframe.src = calFrame.dataset.src + '&mode=' + mode;
+      iframe.title = 'Belegungskalender von Bilbo und Gandalf';
+      iframe.referrerPolicy = 'no-referrer';
+      calFrame.replaceChildren(iframe);
+      iframe.focus();
+    });
+  }
+
   const form = document.getElementById('kontaktformular');
   const status = document.getElementById('form-status');
   if (form) {
