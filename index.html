@@ -325,7 +325,9 @@
         </figure>
       </div>
 
-      <form class="form" id="kontaktformular" action="mailto:info@packeselwanderungen.de" method="post" enctype="text/plain" novalidate>
+      <form class="form" id="kontaktformular" action="https://submitkit.dev/api/f/cmxexcyi8000dspkeofwp2ctm" method="POST" novalidate>
+        <input class="form__hp" type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_timestamp" id="sk-timestamp">
         <div class="form__row">
           <div class="field">
             <label for="f-vorname">Vorname</label>
@@ -354,7 +356,7 @@
           <textarea id="f-nachricht" name="nachricht" rows="6" required placeholder="Wunschtermin, Anzahl der Tage, Gruppengröße …"></textarea>
           <p class="field__error" id="f-nachricht-err" hidden>Bitte schreiben Sie uns eine Nachricht.</p>
         </div>
-        <p class="form__privacy">Das Formular öffnet Ihr E-Mail-Programm. Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Mehr dazu in unserer <a class="link" href="impressum.html#datenschutz">Datenschutzerklärung</a>.</p>
+        <p class="form__privacy">Ihre Angaben werden erst beim Absenden über den Dienst SubmitKit an uns übermittelt und nur zur Bearbeitung Ihrer Anfrage verwendet. Mehr dazu in unserer <a class="link" href="impressum.html#datenschutz">Datenschutzerklärung</a>.</p>
         <div class="form__actions">
           <button class="btn btn--light" type="submit">Anfrage senden</button>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>

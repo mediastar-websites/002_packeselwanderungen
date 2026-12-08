@@ -74,6 +74,8 @@
   const form = document.getElementById('kontaktformular');
   const status = document.getElementById('form-status');
   if (form) {
+    const stamp = document.getElementById('sk-timestamp');
+    if (stamp) stamp.value = Date.now();
     const fields = [...form.querySelectorAll('input[required], textarea[required]')];
 
     const check = (field) => {
@@ -99,18 +101,24 @@
         if (status) status.textContent = 'Bitte füllen Sie die markierten Felder aus.';
         return;
       }
-      const v = (name) => form.elements[name].value.trim();
-      const subject = 'Anfrage Eselwanderung: ' + v('vorname') + ' ' + v('nachname');
-      const body = [
-        v('nachricht'),
-        '',
-        '',
-        v('vorname') + ' ' + v('nachname'),
-        'E-Mail: ' + v('email'),
-        v('telefon') ? 'Telefon: ' + v('telefon') : ''
-      ].filter((line, i, arr) => line !== '' || i < arr.length - 1).join('\n');
-      window.location.href = 'mailto:info@packeselwanderungen.de?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      if (status) status.textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Bitte dort auf Senden klicken.';
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      if (status) status.textContent = 'Wird gesendet …';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then((res) => {
+          if (!res.ok) throw new Error(res.status);
+          form.reset();
+          if (stamp) stamp.value = Date.now();
+          if (status) status.textContent = 'Vielen Dank! Ihre Anfrage wurde gesendet. Wir melden uns bald bei Ihnen.';
+        })
+        .catch(() => {
+          if (status) status.textContent = 'Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@packeselwanderungen.de.';
+        })
+        .finally(() => {
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
+        });
     });
   }
 

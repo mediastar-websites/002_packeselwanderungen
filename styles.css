@@ -211,6 +211,7 @@ main > section, main.legal, .footer { overflow: clip; }
 .form__privacy { font-size: var(--text-sm); color: color-mix(in oklab, var(--color-accent-ink) 82%, transparent); max-width: 60ch; }
 .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
 .form__status { font-size: var(--text-sm); font-weight: 500; }
+.form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 .footer { padding-block: var(--section-gap-s) var(--space-xl); }
 .footer__statement { font: 400 var(--text-display-s)/1.05 var(--font-display); letter-spacing: var(--tracking-display); max-width: 20ch; text-wrap: balance; }
